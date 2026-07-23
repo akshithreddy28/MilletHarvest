@@ -19,6 +19,11 @@ const io = new Server(server, {
 app.use(cors());
 app.use(express.json());
 
+// Health check / Root endpoint
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', message: 'MilletHarvest Backend API is running' });
+});
+
 // Routes
 app.use('/api', apiRoutes);
 
